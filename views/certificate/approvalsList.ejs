@@ -1,0 +1,82 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  .table-custom {
+    font-size: 1rem;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .table thead {
+    background-color: #2c3e50;
+    color: white;
+  }
+  .table-hover tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+  h1 {
+    color: #2c3e50;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+</style>
+
+<div class="container my-4">
+  <h1 class="mb-3">Certificate Approvals</h1>
+  <hr />
+
+  <% if(certs.length != 0){ %>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center table-custom">
+      <thead>
+        <tr>
+          <th scope="col">Index</th>
+          <th scope="col">Document Hash</th>
+          <th scope="col">Uploader</th>
+          <th scope="col">Timestamp</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let index = 1; %> <% for(let cert of certs){ %>
+        <tr>
+          <th scope="row"><%= index++ %></th>
+          <td
+            class="text-truncate"
+            style="max-width: 250px"
+            title="<%= cert.docHash %>"
+          >
+            <%= cert.docHash %>
+          </td>
+          <td><%= cert.uploaderId %></td>
+          <td><%= cert.TimeStamp.toLocaleDateString() %></td>
+          <td>
+            <div class="d-flex justify-content-center gap-2">
+              <a
+                class="btn btn-sm btn-success shadow-sm"
+                href="/cert/approvals/accept/<%= cert._id %>"
+              >
+                <i class="bi bi-check-circle"></i> Accept
+              </a>
+              <a
+                class="btn btn-sm btn-danger shadow-sm"
+                href="/cert/approvals/reject/<%= cert._id %>"
+              >
+                <i class="bi bi-x-circle"></i> Reject
+              </a>
+            </div>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <div class="alert alert-info text-center shadow-sm">
+    No certificates waiting for approval.
+  </div>
+  <% } %>
+
+  <hr />
+  <br />
+</div>

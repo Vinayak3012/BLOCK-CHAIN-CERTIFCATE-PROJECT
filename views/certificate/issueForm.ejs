@@ -1,0 +1,48 @@
+<% layout('layouts/boilerplate') %>
+<div>
+  <h1>Issue Certificate</h1>
+  <hr style="width: 50%; margin: 30px auto" />
+  <form
+    action="/cert/issue"
+    method="POST"
+    enctype="multipart/form-data"
+    class="p-4 border rounded shadow-sm bg-light"
+    style="max-width: 600px; margin: auto"
+  >
+    <!-- File Upload -->
+    <div class="mb-3">
+      <label for="document" class="form-label fw-bold"
+        >Upload Certificate (PDF)</label
+      >
+      <input
+        class="form-control"
+        type="file"
+        id="document"
+        name="document"
+        accept=".pdf"
+        required
+      />
+      <div class="form-text">Only PDF files are allowed.</div>
+    </div>
+
+    <!-- Owner Email -->
+    <div class="mb-3">
+      <label for="ownerId" class="form-label fw-bold">Owner Email</label>
+      <input
+        type="email"
+        class="form-control"
+        id="ownerId"
+        name="ownerId"
+        placeholder="Enter Owner Email ID"
+        required
+      />
+    </div>
+
+    <!-- Submit Button -->
+    <div class="d-grid">
+      <button type="submit" class="btn btn-success btn-lg">
+        Issue Certificate
+      </button>
+    </div>
+  </form>
+</div>

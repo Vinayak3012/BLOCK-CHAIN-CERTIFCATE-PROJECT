@@ -1,0 +1,33 @@
+<% layout('layouts/boilerplate') %>
+<div>
+  <h1>Verify Certificate</h1>
+  <hr style="width: 50%; margin:30px auto" />
+  <form
+    action="/cert/verify"
+    method="POST"
+    enctype="multipart/form-data"
+    class="p-4 border rounded shadow-sm bg-light"
+    style="max-width: 500px; margin: auto"
+  >
+    <div class="mb-3">
+      <label for="document" class="form-label fw-bold"
+        >Upload Certificate (PDF)</label
+      >
+      <input
+        class="form-control"
+        type="file"
+        id="document"
+        name="document"
+        accept=".pdf"
+        required
+      />
+      <div class="form-text">Only PDF files are allowed.</div>
+    </div>
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary btn-lg">
+        Verify Certificate
+      </button>
+    </div>
+  </form>
+</div>

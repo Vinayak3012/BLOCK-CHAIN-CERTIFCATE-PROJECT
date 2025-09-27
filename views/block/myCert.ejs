@@ -1,0 +1,64 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  .table {
+    font-size: 1rem;
+    background-color: #fdfdfd;
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .status-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+  .status-active {
+    background-color: #28a745;
+    color: white;
+  }
+  .status-blocked {
+    background-color: #dc3545;
+    color: white;
+  }
+</style>
+
+<div class="container mt-4">
+  <h1 class="mb-3">✅ Certificate Approved</h1>
+  <hr />
+
+  <% if (blocks.length != 0) { %>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Certificate #</th>
+          <th scope="col">Block Hash</th>
+          <th scope="col">Time Stamp</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let index = 1; %> <% for (let block of blocks) { %>
+        <tr>
+          <td><%= index++ %></td>
+          <td><code><%= block.blockHash %></code></td>
+          <td><%= block.TimeStamp.toDateString() %></td>
+          <td>
+            <% if (block.revoked) { %>
+            <span class="status-btn status-blocked">Blocked</span>
+            <% } else { %>
+            <span class="status-btn status-active">Active</span>
+            <% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <div class="alert alert-info mt-3 text-center">
+    <h5>No certificates have been issued yet 🚫</h5>
+  </div>
+  <% } %>
+</div>

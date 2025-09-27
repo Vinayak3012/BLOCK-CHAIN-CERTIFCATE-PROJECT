@@ -1,0 +1,44 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  .verify-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+  }
+</style>
+
+<div class="container">
+  <h1 class="mb-3 text-center">Verify Certificate</h1>
+  <hr />
+
+  <% if(data == true){ %>
+  <div class="col-lg-8 offset-lg-2 text-center p-4 verify-card">
+    <p class="text-success fw-bold fs-4 mb-4">
+      <i class="bi bi-shield-check"></i> Certificate is Trusted!
+    </p>
+    <div class="card-body text-start">
+      <p class="card-text">
+        <b>Document Hash:</b>
+        <span class="text-muted"><%= blocks.docHash %></span>
+      </p>
+      <p class="card-text">
+        <b>Owner:</b> <span class="text-muted"><%= blocks.ownerEmailId %></span>
+      </p>
+      <p class="card-text">
+        <b>Timestamp:</b>
+        <span class="text-muted"><%= blocks.TimeStamp.toDateString() %></span>
+      </p>
+      <p class="card-text">
+        <b>Block Hash:</b>
+        <span class="text-muted"><%= blocks.blockHash %></span>
+      </p>
+    </div>
+  </div>
+  <% } else { %>
+  <div
+    class="alert alert-danger text-center col-lg-6 offset-lg-3 shadow-sm fs-5"
+  >
+    <i class="bi bi-exclamation-triangle"></i> No Record Found!
+  </div>
+  <% } %>
+</div>

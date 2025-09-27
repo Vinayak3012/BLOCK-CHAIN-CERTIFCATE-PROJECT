@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blockchain Certificate Verifier</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #f0f4f8, #d9e2ef);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 6rem 1rem;
+        text-align: center;
+        background: linear-gradient(90deg, #4b6cb7, #182848);
+        color: #fff;
+        border-radius: 0 0 50% 50% / 10%;
+        margin-bottom: 4rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: #e0e6ed;
+      }
+
+      /* Cards */
+      .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 1rem;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-body i {
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .card-body:hover i {
+        transform: scale(1.2);
+      }
+
+      /* Features Section */
+      .features .card-body h4 {
+        color: #343a40;
+      }
+
+      /* Call to Action */
+      .cta {
+        background: #4b6cb7;
+        color: #fff;
+        padding: 4rem 1rem;
+        text-align: center;
+        border-radius: 2rem 2rem 0 0;
+      }
+
+      .cta h2 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        color: #e0e6ed;
+      }
+
+      .cta .btn {
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>📜 Blockchain Certificate Verifier</h1>
+      <p>
+        Verify, manage, and explore certificates with blockchain-powered trust.
+      </p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container features pb-5">
+      <div class="row g-4">
+        <!-- Verify Certificate -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column text-center p-4">
+              <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+              <h4 class="fw-bold mb-2">Verify Certificate</h4>
+              <p class="text-muted small mb-4">
+                Upload a PDF certificate and confirm its authenticity instantly.
+              </p>
+              <div class="mt-auto">
+                <a href="/cert/verify" class="btn btn-primary w-100">
+                  Verify Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Certificates -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column text-center p-4">
+              <i class="bi bi-file-earmark-text fs-1 text-success mb-3"></i>
+              <h4 class="fw-bold mb-2">My Certificates</h4>
+              <p class="text-muted small mb-4">
+                Access all your certificates and track their blockchain status.
+              </p>
+              <div class="mt-auto">
+                <a href="/block/my-cert" class="btn btn-success w-100">
+                  View Certificates
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explore Blockchain -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column text-center p-4">
+              <i class="bi bi-search fs-1 text-dark mb-3"></i>
+              <h4 class="fw-bold mb-2">Explore Blockchain</h4>
+              <p class="text-muted small mb-4">
+                Browse the blockchain explorer and see the full block history.
+              </p>
+              <div class="mt-auto">
+                <a href="/block/explorer" class="btn btn-dark w-100">
+                  Explore Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta">
+      <h2>Get Started Today</h2>
+      <p>
+        Secure and verify your certificates instantly with blockchain
+        technology.
+      </p>
+      <a href="/cert/verify" class="btn btn-light">Start Verifying</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

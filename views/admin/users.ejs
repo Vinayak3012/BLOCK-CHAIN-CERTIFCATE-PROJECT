@@ -1,0 +1,91 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  .table-custom {
+    font-size: 1rem;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .table thead {
+    background-color: #2c3e50;
+    color: white;
+  }
+  .table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+  }
+  h1 {
+    margin-top: 1.5rem;
+  }
+</style>
+
+<div class="container my-4">
+  <!-- Manage Users -->
+  <h1 class="mb-3">Manage Users</h1>
+  <hr />
+  <% if(users.length != 0){ %>
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered table-hover text-center table-custom">
+      <thead>
+        <tr>
+          <th scope="col">User Index</th>
+          <th scope="col">Username</th>
+          <th scope="col">Email</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let index = 1; %> <% for(let user of users){ %>
+        <tr>
+          <th scope="row"><%= index++ %></th>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+          <td>
+            <a
+              class="btn btn-sm btn-success shadow-sm"
+              href="/admin/miner/<%= user._id %>"
+            >
+              <i class="bi bi-person-check"></i> Add Miner
+            </a>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <div class="alert alert-info text-center">No Users Registered Yet!</div>
+  <% } %>
+
+  <!-- Manage Miners -->
+  <h1 class="mb-3">Manage Miners</h1>
+  <hr />
+  <% if(miners.length != 0){ %>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center table-custom">
+      <thead>
+        <tr>
+          <th scope="col">User Index</th>
+          <th scope="col">Username</th>
+          <th scope="col">Email</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let index = 1; %> <% for(let user of miners){ %>
+        <tr>
+          <th scope="row"><%= index++ %></th>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+          <td>
+            <span class="badge bg-success">Active</span>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <div class="alert alert-warning text-center">No Miners Added Yet!</div>
+  <% } %>
+</div>

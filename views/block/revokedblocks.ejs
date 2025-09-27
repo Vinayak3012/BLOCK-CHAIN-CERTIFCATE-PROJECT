@@ -1,0 +1,102 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  h1 {
+    color: #2c3e50;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .block-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+    transition: transform 0.2s ease;
+  }
+  .block-card:hover {
+    transform: translateY(-4px);
+  }
+</style>
+
+<div class="container my-4">
+  <!-- Scan Report Section -->
+  <h1 class="mb-3">Scan Report</h1>
+  <hr />
+
+  <% if(infected_blocks.length != 0){ %>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% for(let block of infected_blocks){ %>
+    <div class="col">
+      <div class="card block-card border-danger">
+        <div class="card-body">
+          <h5 class="card-title text-danger fw-bold">
+            ⚠ Block #<%= block.index %> - Infected
+          </h5>
+          <p class="card-text">
+            <b>Block Hash:</b> <%= block.previousBlock.blockHash %>
+          </p>
+          <p class="card-text">
+            <b>Prev Hash:</b> <%= block.previousBlock.prevHash %>
+          </p>
+          <p class="card-text">
+            <b>Owner:</b> <%= block.previousBlock.ownerEmailId %>
+          </p>
+          <p class="card-text">
+            <b>Timestamp:</b> <%= block.previousBlock.TimeStamp.toDateString()
+            %>
+          </p>
+          <p class="text-danger"><b>Reason:</b> <%= block.reason %></p>
+
+          <div class="d-grid">
+            <a
+              class="btn btn-danger shadow-sm"
+              href="/admin/block/revoke/<%= block.previousBlock._id %>"
+            >
+              <i class="bi bi-x-octagon"></i> Revoke Block
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% } else { %>
+  <div class="alert alert-success text-center shadow-sm fs-5">
+    ✅ All Blocks are Healthy!
+  </div>
+  <% } %>
+
+  <hr class="my-5" />
+
+  <!-- Revoked Blocks Section -->
+  <h1 class="mb-3">Revoked Blocks</h1>
+  <hr />
+
+  <% if(revoked_block.length != 0){ %>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% for(let block of revoked_block){ %>
+    <div class="col">
+      <div class="card block-card border-dark">
+        <div class="card-body">
+          <h5 class="card-title text-danger fw-bold">🚫 Block Revoked</h5>
+          <p class="card-text"><b>Block Hash:</b> <%= block.blockHash %></p>
+          <p class="card-text"><b>Prev Hash:</b> <%= block.prevHash %></p>
+          <p class="card-text"><b>Owner:</b> <%= block.ownerEmailId %></p>
+          <p class="card-text">
+            <b>Timestamp:</b> <%= block.TimeStamp.toDateString() %>
+          </p>
+          <p class="text-danger">
+            <b>Revoke Reason:</b> <%= block.revokedReason %>
+          </p>
+          <p class="text-muted">
+            <b>Revoked At:</b> <%= block.revokedAt.toDateString() %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% } else { %>
+  <div class="alert alert-info text-center shadow-sm fs-5">
+    ℹ No Blocks have been revoked yet.
+  </div>
+  <% } %>
+</div>

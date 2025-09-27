@@ -1,0 +1,62 @@
+<% layout('layouts/boilerplate') %>
+<style>
+  .block-title {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #2c3e50;
+  }
+  .block-hash {
+    font-size: 0.9rem;
+    word-wrap: break-word;
+    color: #6c757d;
+  }
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease-in-out;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+  }
+</style>
+
+<div class="container my-4">
+  <h1 class="text-center mb-4">Blockchain Explorer</h1>
+  <hr />
+
+  <% if(user && user.role=='admin'){ %>
+  <div class="text-center mb-4">
+    <a class="btn btn-lg btn-success shadow-sm" href="/admin/scanblocks">
+      <i class="bi bi-shield-lock"></i> Scan Blocks
+    </a>
+  </div>
+  <% } %> <% if(blocks.length != 0){ %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% let index = 1 %> <% for(let block of blocks){ %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="block-title">Block #<%= index++ %></h5>
+          <p class="block-hash">
+            <strong>Block Hash:</strong> <%= block.blockHash %>
+          </p>
+          <p class="block-hash">
+            <strong>Prev Hash:</strong> <%= block.prevHash %>
+          </p>
+          <p><strong>Owner:</strong> <%= block.ownerEmailId %></p>
+          <p>
+            <strong>Timestamp:</strong> <%= block.TimeStamp.toDateString() %>
+          </p>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <% } else { %>
+  <div class="alert alert-info text-center mt-4">
+    <h5>No blocks added yet!</h5>
+  </div>
+  <% } %>
+
+  <hr class="mt-5" />
+</div>

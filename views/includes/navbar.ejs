@@ -1,0 +1,77 @@
+<nav
+  class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm border-bottom"
+>
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4 text-primary" href="/">BlockCertify</a>
+
+    <!-- Toggler for mobile -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" href="/cert/verify">Verify Certificates</a>
+        </li>
+
+        <% if(user && user.role=='miner'){ %>
+        <li class="nav-item">
+          <a class="nav-link" href="/cert/issue">Issue Certificate</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/cert/approvals">Pending Certificates</a>
+        </li>
+        <% } %>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/block/explorer">Explore Blockchain</a>
+        </li>
+
+        <% if(user && user.role!='miner' && user.role!='admin'){ %>
+        <li class="nav-item">
+          <a class="nav-link" href="/block/my-cert">My Certificates</a>
+        </li>
+        <% } %> <% if(user && user.role=='admin'){ %>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/users">Manage Users</a>
+        </li>
+        <% } %> <% if(!user){ %>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-primary px-3" href="/login">Login</a>
+        </li>
+        <% } %> <% if(user){ %>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-outline-danger px-3" href="/logout">Logout</a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar-nav .nav-link {
+    margin-right: 0.75rem;
+    font-weight: 500;
+    color: #333 !important;
+    transition: color 0.2s ease-in-out;
+  }
+  .navbar-nav .nav-link:hover {
+    color: #0d6efd !important;
+  }
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+</style>
